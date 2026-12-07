@@ -6,7 +6,7 @@ const STORAGE_KEY = "@garate/config/v1";
 
 export const DEFAULT_CONFIG: AppConfig = {
   apiUrl: "https://proveedores.garatehermanos.cl/api/v1/escaneos",
-  apiToken: "",
+  apiToken: "3f4911f645f2ac63d3bd17413c9de44c99cc4266f9e13fd1d3d1c3140ca7ed1b",
   filtroActivo: 1,
   filtros: [
     { id: 1, nombre: "Filtro 1" },

@@ -113,7 +113,7 @@ export default function ScanScreen() {
     return () => {
       cancelled = true;
     };
-  }, [apiUrl]);
+  }, [apiUrl, apiToken]);
 
   const handleBarcode = async (data: string) => {
     const cfg = configRef.current;
@@ -233,6 +233,15 @@ export default function ScanScreen() {
         </View>
       )}
 
+      {!config?.apiToken && (
+        <View style={styles.tokenWarn}>
+          <Text style={styles.tokenWarnText}>
+            ⚠ Token de API no configurado. Ve a Ajustes y pega el token del panel web
+            (/dispositivos). Los escaneos se guardan localmente pero no se envían.
+          </Text>
+        </View>
+      )}
+
       {/* Resultado del último escaneo */}
       {feedback && (
         <View
@@ -337,6 +346,17 @@ const styles = StyleSheet.create({
   cornerBL: { bottom: 0, left: 0, borderRightWidth: 0, borderTopWidth: 0 },
   cornerBR: { bottom: 0, right: 0, borderLeftWidth: 0, borderTopWidth: 0 },
   sendingBadge: { position: 'absolute', bottom: 200, alignSelf: 'center' },
+  tokenWarn: {
+    position: 'absolute',
+    top: 340,
+    left: 16,
+    right: 16,
+    backgroundColor: '#7f1d1d',
+    borderRadius: 10,
+    padding: 12,
+    alignItems: 'center',
+  },
+  tokenWarnText: { color: '#fff', fontSize: 12, fontWeight: '700', textAlign: 'center' },
   feedback: {
     position: 'absolute',
     bottom: 40,
