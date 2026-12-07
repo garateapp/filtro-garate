@@ -91,6 +91,24 @@ export default function SettingsScreen() {
             hay conexión, queda guardado y se sincroniza automáticamente.
           </Text>
 
+          {/* Token de API */}
+          <Text style={styles.section}>Token de autenticación (Bearer)</Text>
+          <TextInput
+            style={styles.input}
+            value={config.apiToken}
+            onChangeText={(apiToken) => setConfig({ ...config, apiToken })}
+            onBlur={() => void update({ apiToken: config.apiToken.trim() })}
+            autoCapitalize="none"
+            autoCorrect={false}
+            placeholder="Ingresa el token desde /dispositivos"
+            placeholderTextColor="#6b7280"
+            secureTextEntry
+          />
+          <Text style={styles.hint}>
+            Obtén el token en la página Dispositivos del panel web. Se envía en el header
+            {"Authorization: Bearer <token>"} en cada petición.
+          </Text>
+
           {/* Dirección inicial por persona */}
           <Text style={styles.section}>Primer escaneo de cada persona</Text>
           <View style={styles.segmentRow}>

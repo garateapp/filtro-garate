@@ -6,13 +6,16 @@ import type { ScanPayload, ScanRecord } from '@/lib/types';
  * lanza el error y el registro queda como "pendiente"/"error" en SQLite
  * para reintentarse más tarde.
  */
-export async function sendScan(apiUrl: string, payload: ScanPayload): Promise<void> {
+export async function sendScan(apiUrl: string, apiToken: string, payload: ScanPayload): Promise<void> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10_000);
   try {
     const res = await fetch(apiUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(apiToken ? { Authorization: `Bearer ${apiToken}` } : {}),
+      },
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
@@ -41,6 +44,7 @@ export function buildPayload(scan: ScanRecord): ScanPayload {
  */
 export async function syncPending(
   apiUrl: string,
+  apiToken: string,
   pendings: ScanRecord[],
   onSuccess: (id: number) => Promise<void>,
   onError: (id: number) => Promise<void>
@@ -48,7 +52,7 @@ export async function syncPending(
   let sent = 0;
   for (const scan of pendings) {
     try {
-      await sendScan(apiUrl, buildPayload(scan));
+      await sendScan(apiUrl, apiToken, buildPayload(scan));
       await onSuccess(scan.id);
       sent++;
     } catch {

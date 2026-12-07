@@ -50,7 +50,7 @@ export default function HistoryScreen() {
       const pendings = await getPendingScans();
       for (const scan of pendings) {
         try {
-          await sendScan(cfg.apiUrl, {
+          await sendScan(cfg.apiUrl, cfg.apiToken, {
             qr: scan.qrData,
             tipo: scan.direction,
             filtro: scan.filterId,

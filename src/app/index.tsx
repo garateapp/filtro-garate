@@ -83,6 +83,7 @@ export default function ScanScreen() {
 
   // Reintentar envíos pendientes cuando se abre la app / cambia el endpoint
   const apiUrl = config?.apiUrl;
+  const apiToken = config?.apiToken ?? '';
   useEffect(() => {
     if (!apiUrl) return;
     let cancelled = false;
@@ -92,7 +93,7 @@ export default function ScanScreen() {
         for (const scan of pendings) {
           if (cancelled) return;
           try {
-            await sendScan(apiUrl, {
+            await sendScan(apiUrl, apiToken, {
               qr: scan.qrData,
               tipo: scan.direction,
               filtro: scan.filterId,
@@ -143,7 +144,7 @@ export default function ScanScreen() {
     setSending(true);
     let online = true;
     try {
-      await sendScan(cfg.apiUrl, {
+      await sendScan(cfg.apiUrl, cfg.apiToken, {
         qr: data,
         tipo: direction,
         filtro: filter.id,

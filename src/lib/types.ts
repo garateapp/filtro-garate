@@ -11,6 +11,8 @@ export interface FilterConfig {
 export interface AppConfig {
   /** Endpoint público al que se envían los escaneos */
   apiUrl: string;
+  /** Token de autenticación (header Authorization: Bearer <token>) */
+  apiToken: string;
   /** Filtro seleccionado actualmente */
   filtroActivo: number;
   /** Lista de filtros configurados */
